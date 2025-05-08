@@ -1,0 +1,42 @@
+<UserControl
+    x:Class="AvaSlefAccount.Views.AddNewAccountView"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:view="clr-namespace:AvaSlefAccount.Views"
+    xmlns:vm="clr-namespace:AvaSlefAccount.ViewModels"
+    x:DataType="vm:AddNewAccountViewModel"
+    mc:Ignorable="d">
+    <StackPanel HorizontalAlignment="Center">
+        <TextBox
+            Margin="5"
+            Text="{Binding AccountCategory}"
+            Watermark="AccountCategory类型" />
+        <TextBox
+            Margin="5"
+            Text="{Binding AccountName}"
+            Watermark="AccountName名称" />
+        <TextBox
+            Margin="5"
+            Text="{Binding AccountKey}"
+            Watermark="AccountKey" />
+        <TextBox
+            Margin="5"
+            Text="{Binding AccountValue}"
+            Watermark="AccountValue" />
+        <StackPanel Orientation="Horizontal">
+            <Button
+                Command="{Binding SubmitCommand}"
+                CommandParameter="{Binding $parent[view:MainView].((vm:MainViewModel)DataContext)}"
+                Content="提交" />
+            <Button
+                Name="btnReturn"
+                Margin="20,0,0,0"
+                Command="{Binding ReturnCommand}"
+                CommandParameter="{Binding $parent[view:MainView].((vm:MainViewModel)DataContext)}"
+                Content="返回"
+                Tag="{Binding $parent[view:MainView].((vm:MainViewModel)DataContext)}" />
+        </StackPanel>
+    </StackPanel>
+</UserControl>

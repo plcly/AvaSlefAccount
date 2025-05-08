@@ -1,0 +1,86 @@
+<UserControl
+    x:Class="AvaSlefAccount.Views.PwdDisplayView"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:model="using:AvaSlefAccount.Models"
+    xmlns:semi="https://irihi.tech/semi"
+    xmlns:u="https://irihi.tech/ursa"
+    xmlns:view="clr-namespace:AvaSlefAccount.Views"
+    xmlns:vm="clr-namespace:AvaSlefAccount.ViewModels"
+    x:DataType="vm:PwdDisplayViewModel"
+    mc:Ignorable="d">
+    <Grid
+        Name="disGrid"
+        Margin="5"
+        RowDefinitions="40,40,*,100">
+
+        <TextBox
+            Name="txtSearch"
+            Grid.Row="0"
+            KeyUp="TextBox_KeyUp"
+            Text="{Binding SearchStr}"
+            Watermark="请输入搜索内容" />
+        <StackPanel Grid.Row="1" Orientation="Horizontal">
+            <Button Command="{Binding SearchCommand}" Content="搜索" />
+            <Button
+                Name="btnAddNew"
+                Margin="40,0,0,0"
+                Classes="Success"
+                Command="{Binding AddNewCommand}"
+                CommandParameter="{Binding $parent[view:MainView].((vm:MainViewModel)DataContext)}"
+                Content="新增"
+                Tag="{Binding $parent[view:MainView].((vm:MainViewModel)DataContext)}" />
+            <Button
+                Margin="20,0,0,0"
+                Classes="Danger"
+                Click="Button_Delete"
+                Content="删除"
+                Theme="{DynamicResource SolidButton}" />
+        </StackPanel>
+        <u:OverlayDialogHost Grid.Row="2" HostId="msgbox">
+            <u:OverlayDialogHost.DialogDataTemplates>
+                <DataTemplate DataType="x:String">
+                    <TextBlock
+                        Margin="24,24,48,24"
+                        Foreground="Red"
+                        Text="{Binding Path=.}" />
+                </DataTemplate>
+            </u:OverlayDialogHost.DialogDataTemplates>
+        </u:OverlayDialogHost>
+        <DataGrid
+            Name="acDataGrid"
+            Grid.Row="2"
+            BorderBrush="Gray"
+            BorderThickness="1"
+            CanUserResizeColumns="True"
+            CellEditEnded="DataGrid_CellEditEnded"
+            GridLinesVisibility="All"
+            HorizontalScrollBarVisibility="Visible"
+            ItemsSource="{Binding AccountList}"
+            SelectionMode="Single"
+            VerticalScrollBarVisibility="Visible">
+            <DataGrid.Columns>
+                <DataGridTextColumn Binding="{Binding Id}" Header="ID" />
+                <DataGridTextColumn Binding="{Binding AccountCategory}" Header="AccountCategory" />
+                <DataGridTextColumn Binding="{Binding AccountName}" Header="AccountName" />
+                <DataGridTextColumn Binding="{Binding AccountKey}" Header="AccountKey" />
+                <DataGridTextColumn Binding="{Binding AccountValue}" Header="AccountValue" />
+                <!--<DataGridTemplateColumn Header="Test">
+					<DataGridTemplateColumn.CellTemplate>
+						<DataTemplate DataType="model:Account">
+							<TextBlock Text="{Binding AccountValue}"></TextBlock>
+						</DataTemplate>
+					</DataGridTemplateColumn.CellTemplate>
+					<DataGridTemplateColumn.CellEditingTemplate>
+						<DataTemplate DataType="model:Account">
+							<TextBox Text="{Binding AccountValue}"></TextBox>
+						</DataTemplate>
+					</DataGridTemplateColumn.CellEditingTemplate>
+				</DataGridTemplateColumn>-->
+            </DataGrid.Columns>
+        </DataGrid>
+    </Grid>
+
+</UserControl>

@@ -1,0 +1,64 @@
+<UserControl
+    x:Class="AvaSlefAccount.Views.LoginView"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:view="clr-namespace:AvaSlefAccount.Views"
+    xmlns:vm="clr-namespace:AvaSlefAccount.ViewModels"
+    x:DataType="vm:LoginViewModel"
+    mc:Ignorable="d">
+    <Panel Margin="20">
+        <StackPanel Spacing="15">
+            <!--  Key 输入框  -->
+            <TextBox
+                Name="txtBoxKey"
+                Height="40"
+                BorderBrush="Black"
+                BorderThickness="1"
+                FontSize="16"
+                KeyUp="TextBox_KeyUp"
+                PasswordChar="*"
+                Text="{Binding Key}"
+                Watermark="Key" />
+
+            <!--  IV 输入框  -->
+            <TextBox
+                Height="40"
+                BorderBrush="Black"
+                BorderThickness="1"
+                FontSize="16"
+                PasswordChar="*"
+                Text="{Binding IV}"
+                Watermark="IV" />
+
+            <!--  确认按钮  -->
+            <!--<Button Content="{Binding $parent[view:MainView].((vm:MainViewModel)DataContext).Hello}"
+					Width="120"
+					Height="40"
+					Margin="0 20 0 0"
+					HorizontalAlignment="Center"
+					HorizontalContentAlignment="Center"
+					VerticalContentAlignment="Center"
+					Command="{Binding $parent[view:MainView].((vm:MainViewModel)DataContext).NavigateToCommand}"
+					CommandParameter="PwdDisplayViewModel"
+					FontSize="18"/>-->
+            <Button
+                Name="btnLogin"
+                Width="120"
+                Height="40"
+                Margin="0,20,0,0"
+                HorizontalAlignment="Center"
+                HorizontalContentAlignment="Center"
+                VerticalContentAlignment="Center"
+                Command="{Binding LoginCommand}"
+                CommandParameter="{Binding $parent[view:MainView].((vm:MainViewModel)DataContext)}"
+                Content="确定"
+                FontSize="18"
+                Tag="{Binding $parent[view:MainView].((vm:MainViewModel)DataContext)}" />
+
+            <TextBlock Text="{Binding ErrorMessage}" />
+        </StackPanel>
+    </Panel>
+</UserControl>
+
