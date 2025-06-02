@@ -8,24 +8,28 @@
     xmlns:vm="clr-namespace:AvaSlefAccount.ViewModels"
     x:DataType="vm:AddNewAccountViewModel"
     mc:Ignorable="d">
-    <StackPanel HorizontalAlignment="Center">
+    <Grid RowDefinitions="*,*,*,*,*">
         <TextBox
+            Grid.Row="0"
             Margin="5"
             Text="{Binding AccountCategory}"
             Watermark="AccountCategory类型" />
         <TextBox
+            Grid.Row="1"
             Margin="5"
             Text="{Binding AccountName}"
             Watermark="AccountName名称" />
         <TextBox
+            Grid.Row="2"
             Margin="5"
             Text="{Binding AccountKey}"
             Watermark="AccountKey" />
         <TextBox
+            Grid.Row="3"
             Margin="5"
             Text="{Binding AccountValue}"
             Watermark="AccountValue" />
-        <StackPanel Orientation="Horizontal">
+        <StackPanel Grid.Row="4" Orientation="Horizontal">
             <Button
                 Command="{Binding SubmitCommand}"
                 CommandParameter="{Binding $parent[view:MainView].((vm:MainViewModel)DataContext)}"
@@ -38,5 +42,5 @@
                 Content="返回"
                 Tag="{Binding $parent[view:MainView].((vm:MainViewModel)DataContext)}" />
         </StackPanel>
-    </StackPanel>
+    </Grid>
 </UserControl>

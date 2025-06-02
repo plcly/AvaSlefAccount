@@ -39,16 +39,7 @@
                 Content="删除"
                 Theme="{DynamicResource SolidButton}" />
         </StackPanel>
-        <u:OverlayDialogHost Grid.Row="2" HostId="msgbox">
-            <u:OverlayDialogHost.DialogDataTemplates>
-                <DataTemplate DataType="x:String">
-                    <TextBlock
-                        Margin="24,24,48,24"
-                        Foreground="Red"
-                        Text="{Binding Path=.}" />
-                </DataTemplate>
-            </u:OverlayDialogHost.DialogDataTemplates>
-        </u:OverlayDialogHost>
+
         <DataGrid
             Name="acDataGrid"
             Grid.Row="2"
@@ -63,10 +54,23 @@
             VerticalScrollBarVisibility="Visible">
             <DataGrid.Columns>
                 <DataGridTextColumn Binding="{Binding Id}" Header="ID" />
-                <DataGridTextColumn Binding="{Binding AccountCategory}" Header="AccountCategory" />
-                <DataGridTextColumn Binding="{Binding AccountName}" Header="AccountName" />
-                <DataGridTextColumn Binding="{Binding AccountKey}" Header="AccountKey" />
-                <DataGridTextColumn Binding="{Binding AccountValue}" Header="AccountValue" />
+                <DataGridTextColumn Binding="{Binding AccountCategory}" Header="类型" />
+                <DataGridTextColumn Binding="{Binding AccountName}" Header="名称" />
+                <DataGridTextColumn Binding="{Binding AccountKey}" Header="Key" />
+                <DataGridTemplateColumn Header="Value">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate DataType="model:Account">
+                            <TextBlock Text="******">
+                            </TextBlock>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                    <DataGridTemplateColumn.CellEditingTemplate>
+                        <DataTemplate DataType="model:Account">
+                            <TextBox Text="{Binding AccountValue}">
+                            </TextBox>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellEditingTemplate>
+                </DataGridTemplateColumn>
                 <!--<DataGridTemplateColumn Header="Test">
 					<DataGridTemplateColumn.CellTemplate>
 						<DataTemplate DataType="model:Account">
@@ -81,6 +85,16 @@
 				</DataGridTemplateColumn>-->
             </DataGrid.Columns>
         </DataGrid>
+        <u:OverlayDialogHost Grid.Row="2" HostId="msgbox">
+            <u:OverlayDialogHost.DialogDataTemplates>
+                <DataTemplate DataType="x:String">
+                    <TextBlock
+                        Margin="24,24,48,24"
+                        Foreground="Red"
+                        Text="{Binding Path=.}" />
+                </DataTemplate>
+            </u:OverlayDialogHost.DialogDataTemplates>
+        </u:OverlayDialogHost>
     </Grid>
 
 </UserControl>
