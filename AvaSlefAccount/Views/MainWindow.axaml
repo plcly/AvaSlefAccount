@@ -7,7 +7,7 @@
     xmlns:views="clr-namespace:AvaSlefAccount.Views"
     xmlns:vm="using:AvaSlefAccount.ViewModels"
     Title="AvaSlefAccount"
-    Width="600"
+    Width="900"
     Height="600"
     Icon="/Assets/avalonia-logo.ico"
     WindowStartupLocation="CenterScreen"
